@@ -7,13 +7,25 @@
         "applicationVersion": {
             "version": "0.0.1"
         },
-        "title": "{{appTitle}}",
+        "title": "{i18n>appTitle}",
         "description": "{{appDescription}}",
         "resources": "resources.json",
         "sourceTemplate": {
             "id": "@sap-ux/fiori-freestyle-writer:basic",
             "version": "0.21.10"
-        }
+        },
+        "dataSources": {
+            "defaultDataSource": {
+                "uri": "/V2/Northwind/Northwind.svc/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }    
+            
     },
     "sap.ui": {
         "technology": "UI5",
@@ -48,8 +60,13 @@
             "i18n": {
                 "type": "sap.ui.model.resource.ResourceModel",
                 "settings": {
-                    "bundleName": "myui5app.i18n.i18n"
+                    "bundleName": "main.i18n.i18n"
                 }
+            },
+        "": {
+                "dataSource": "defaultDataSource",
+                "preload": true,
+                "settings": {}
             }
         },
         "resources": {

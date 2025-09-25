@@ -1,7 +1,111 @@
-<mvc:View controllerName="myui5app.controller.MainView"
-    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-        <content />
-    </Page>
+<?xml version="1.0" encoding="utf-8"?>
+<mvc:View controllerName="myui5app.controller.MainView" 
+xmlns:mvc="sap.ui.core.mvc" 
+xmlns="sap.m" 
+xmlns:layout="sap.ui.layout">
+
+<Page id="mainPage" title="Produkte" showHeader="true">
+
+<!-- Eigener Header: Title links, zentriertes Suchfeld + Filter-Button -->
+<customHeader>
+    <Bar>
+        <contentLeft>
+            <Title text="Produkte" level="H2"/>
+        </contentLeft>
+
+        <contentMiddle>
+        <!-- zentriert den Suchbereich in der Mitte des Headers -->
+            <HBox width="130%" justifyContent="Center" alignItems="Center">
+        <!-- Breite der Suchregion anpassen (z.B. 60% / 70%) -->
+            <HBox width="35%" alignItems="Center" justifyContent="SpaceBetween">
+                <SearchField id="searchField" width="180%" placeholder="Produkte suchen..."
+                       search="onSearch" liveChange="onLiveSearch"/>
+                
+            </HBox>
+        </HBox>
+    </contentMiddle>
+
+    <contentRight>
+        <Button id="btnFilter" icon="sap-icon://filter" text="Filter" press="onOpenFilter" class="sapUiSmallMarginBegin"/>
+    </contentRight>
+  </Bar>
+</customHeader>
+
+<!-- Content: zentrierte Tabelle -->
+<content>
+  <HBox justifyContent="Center" width="120%" class="sapUiSmallMarginTop">
+    <Panel headerText="Produktliste" class="sapUiResponsiveMargin" width="80%">
+      <Table id="productTable" inset="false" items="{/products}" width="100%">
+<headerToolbar>
+<Toolbar>
+<Title text="Produkte" level="H4"/>
+<ToolbarSpacer/>
+</Toolbar>
+</headerToolbar>
+
+<columns>
+<Column>
+<HBox alignItems="Center" justifyContent="Start">
+<CheckBox/>
+<Text text="Alles auswählen" class="sapUiTinyMarginEnd"/>
+</HBox>
+</Column>
+<Column><Text text="Produkt" /></Column>
+<Column><Text text="Mengeneinheit" /></Column>
+<Column><Text text="Preis" /></Column>
+<Column><Text text="Bestand" /></Column>
+<Column width="5rem"><Text text=""/></Column>
+</columns>
+
+<items>
+<ColumnListItem type="Active" press="onSelectProduct">
+<cells>
+<CheckBox/>
+<ObjectIdentifier title="{ProductName}" text="{ProductID}" />
+<Text text="{QuantityPerUnit}"/>
+<Text text="{UnitPrice}" />
+<Text text="{UnitsInStock}" />
+
+<HBox>
+<Button icon="sap-icon://navigation-right-arrow" type="Transparent" tooltip="Details" press="onOpenProduct"/>
+</HBox>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+    </Panel>
+  </HBox>
+</content>
+
+<!-- Filter-Dialog (wird per Controller geöffnet) -->
+<dependents>
+  <Dialog id="filterDialog" title="Filter" stretchOnPhone="true">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Label text="Kategorie"/>
+        <Select id="filterCategory">
+          <items>
+            <core:Item key="" text="Alle" xmlns:core="sap.ui.core"/>
+            <core:Item key="electronics" text="Elektronik" xmlns:core="sap.ui.core"/>
+            <core:Item key="clothing" text="Bekleidung" xmlns:core="sap.ui.core"/>
+          </items>
+        </Select>
+
+        <Label text="Preis von"/>
+        <Input id="filterPriceFrom" type="Number"/>
+
+        <Label text="Preis bis"/>
+        <Input id="filterPriceTo" type="Number"/>
+      </VBox>
+    </content>
+
+    <beginButton>
+      <Button text="Anwenden" press="onApplyFilter"/>
+    </beginButton>
+    <endButton>
+      <Button text="Abbrechen" press="onCancelFilter"/>
+    </endButton>
+  </Dialog>
+</dependents>
+</Page>
 </mvc:View>

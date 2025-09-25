@@ -8,6 +8,9 @@
     "ui5Libs": "Local resources (SAPUI5)",
     "newDir": true,
     "initRepo": true,
-    "projectId": "com.myorg.myui5project"
+    "projectId": "com.myorg.myui5project",
+    "uimodules": [
+      "myui5app"
+    ]
   }
 }
